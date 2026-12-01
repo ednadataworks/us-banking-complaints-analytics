@@ -1,0 +1,256 @@
+KEY FIGURES : CFPB complaints (checking/savings accounts + credit cards)
+ Period : 2023-01-01 -> 2026-09-24 
+
+===== 00_cleaning_checks =====
+                          indicator      value
+                             <char>     <char>
+1:                       Complaints     507777
+2:               Distinct companies       1145
+3:                     Period start 2023-01-01
+4:                       Period end 2026-09-24
+5:          Rows without population       4955
+6:                    Known outcome     499459
+7: Overall monetary relief rate (%)       13.4
+8:       Forwarded the same day (%)       89.6
+
+===== 01_by_quarter =====
+    quarter     N complete
+     <char> <int>   <lgcl>
+ 1: 2023-Q1 14638     TRUE
+ 2: 2023-Q2 11444     TRUE
+ 3: 2023-Q3 18538     TRUE
+ 4: 2023-Q4 27125     TRUE
+ 5: 2024-Q1 28440     TRUE
+ 6: 2024-Q2 31723     TRUE
+ 7: 2024-Q3 34014     TRUE
+ 8: 2024-Q4 34633     TRUE
+ 9: 2025-Q1 50430     TRUE
+10: 2025-Q2 37956     TRUE
+11: 2025-Q3 43577     TRUE
+12: 2025-Q4 42210     TRUE
+13: 2026-Q1 47543     TRUE
+14: 2026-Q2 46158     TRUE
+15: 2026-Q3 39348    FALSE
+
+===== 02_by_year =====
+    year full_year same_period same_period_change_pct
+   <int>     <int>       <int>                  <num>
+1:  2023     71745       42735                     NA
+2:  2024    128810       91386                  113.8
+3:  2025    174173      129064                   41.2
+4:  2026    133049      133049                    3.1
+
+===== 03_increase_by_actor =====
+                     actor_type n2023 n2025 change change_pct share_of_increase_pct
+                         <char> <int> <int>  <int>      <num>                 <num>
+1:                   Large bank 41441 79225  37784       91.2                  36.9
+2:                Credit bureau  5178 21653  16475      318.2                  16.1
+3:                  Card issuer  6001 21509  15508      258.4                  15.1
+4: Regional bank / credit union  9507 23237  13730      144.4                  13.4
+5:                      Fintech  5302 17448  12146      229.1                  11.9
+6:                        Other  4316 11101   6785      157.2                   6.6
+
+===== 04_increase_by_product =====
+                       Product n2023 n2025 change change_pct share_of_increase_pct
+                        <char> <int> <int>  <int>      <num>                 <num>
+1:                 Credit card 21872 89978  68106      311.4                  66.5
+2: Checking or savings account 49873 84195  34322       68.8                  33.5
+
+===== 05_increase_by_issue =====
+                                                              Issue n2023 n2025 change change_pct
+                                                             <char> <int> <int>  <int>      <num>
+ 1:                                             Managing an account 28593 44959  16366       57.2
+ 2:                 Problem with a purchase shown on your statement  4639 19810  15171      327.0
+ 3:                            Incorrect information on your report  1191 13959  12768     1072.0
+ 4:                          Problem caused by your funds being low  3307 11939   8632      261.0
+ 5:                                           Getting a credit card  3150 10805   7655      243.0
+ 6:                                                Fees or interest  1631  7836   6205      380.4
+ 7: Problem with a company's investigation into an existing problem  4108 10295   6187      150.6
+ 8:                              Other features, terms, or problems  2739  8416   5677      207.3
+ 9:                                            Closing your account  1199  6224   5025      419.1
+10:    Problem with a lender or other company charging your account  6066  9609   3543       58.4
+    share_of_increase_pct
+                    <num>
+ 1:                  16.0
+ 2:                  14.8
+ 3:                  12.5
+ 4:                   8.4
+ 5:                   7.5
+ 6:                   6.1
+ 7:                   6.0
+ 8:                   5.5
+ 9:                   4.9
+10:                   3.5
+
+===== 06_top_issues =====
+                                                              Issue      N share_pct
+                                                             <char>  <int>     <num>
+ 1:                                             Managing an account 141199      27.8
+ 2:                 Problem with a purchase shown on your statement  62136      12.2
+ 3:                            Incorrect information on your report  33272       6.6
+ 4:                                              Closing an account  32708       6.4
+ 5:                                           Getting a credit card  31633       6.2
+ 6:    Problem with a lender or other company charging your account  31294       6.2
+ 7: Problem with a company's investigation into an existing problem  27065       5.3
+ 8:                              Other features, terms, or problems  25934       5.1
+ 9:                                                Fees or interest  23059       4.5
+10:                          Problem caused by your funds being low  22291       4.4
+
+===== 07_product_by_year =====
+    year                     Product     N
+   <int>                      <char> <int>
+1:  2023 Checking or savings account 49873
+2:  2023                 Credit card 21872
+3:  2024                 Credit card 75989
+4:  2024 Checking or savings account 52821
+5:  2025                 Credit card 89978
+6:  2025 Checking or savings account 84195
+7:  2026                 Credit card 68865
+8:  2026 Checking or savings account 64184
+
+===== 08_product_x_issue =====
+                        Product                                                           Issue      N
+                         <char>                                                          <char>  <int>
+ 1: Checking or savings account                                             Managing an account 141199
+ 2: Checking or savings account                                              Closing an account  32708
+ 3: Checking or savings account    Problem with a lender or other company charging your account  31294
+ 4: Checking or savings account                          Problem caused by your funds being low  22291
+ 5: Checking or savings account                                              Opening an account  21876
+ 6:                 Credit card                 Problem with a purchase shown on your statement  62136
+ 7:                 Credit card                            Incorrect information on your report  32592
+ 8:                 Credit card                                           Getting a credit card  31633
+ 9:                 Credit card Problem with a company's investigation into an existing problem  26572
+10:                 Credit card                              Other features, terms, or problems  25934
+    share_of_product_pct
+                   <num>
+ 1:                 56.2
+ 2:                 13.0
+ 3:                 12.5
+ 4:                  8.9
+ 5:                  8.7
+ 6:                 24.2
+ 7:                 12.7
+ 8:                 12.3
+ 9:                 10.4
+10:                 10.1
+
+===== 09_by_actor_type =====
+                     actor_type complaints relief_rate share_pct
+                         <char>      <int>       <num>     <num>
+1:                   Large bank     249731        17.5      49.2
+2:                  Card issuer      63281        17.7      12.5
+3: Regional bank / credit union      59683        13.5      11.8
+4:                Credit bureau      52955         0.1      10.4
+5:                      Fintech      48113         6.5       9.5
+6:                        Other      34014         5.0       6.7
+
+===== 10_by_company =====
+                                   Company complaints relief_rate                   actor_type
+                                    <char>      <int>       <num>                       <char>
+ 1:                   JPMORGAN CHASE & CO.      47257        10.2                   Large bank
+ 2:      CAPITAL ONE FINANCIAL CORPORATION      44328         9.1                   Large bank
+ 3:                  WELLS FARGO & COMPANY      40466        12.2                   Large bank
+ 4:  BANK OF AMERICA, NATIONAL ASSOCIATION      37625        36.1                   Large bank
+ 5:                         CITIBANK, N.A.      37346        27.5                   Large bank
+ 6:                    SYNCHRONY FINANCIAL      20902        17.4                  Card issuer
+ 7:              NAVY FEDERAL CREDIT UNION      20780         9.7 Regional bank / credit union
+ 8:                          EQUIFAX, INC.      18704         0.0                Credit bureau
+ 9:                    CHIME FINANCIAL INC      18601         7.5                      Fintech
+10: TRANSUNION INTERMEDIATE HOLDINGS, INC.      17567         0.0                Credit bureau
+11:    EXPERIAN INFORMATION SOLUTIONS INC.      16684         0.2                Credit bureau
+12:               AMERICAN EXPRESS COMPANY      15626        15.2                  Card issuer
+13:                           U.S. BANCORP      11042        11.1                   Large bank
+14:                 GOLDMAN SACHS BANK USA       9973        19.3                   Large bank
+15:                            BLOCK, INC.       9287         0.3                      Fintech
+16:         BREAD FINANCIAL HOLDINGS, INC.       9208        34.4                  Card issuer
+17:                          DISCOVER BANK       7950         9.6                  Card issuer
+18:             TD BANK US HOLDING COMPANY       7859        22.0                   Large bank
+19:           TRUIST FINANCIAL CORPORATION       7514         7.5                   Large bank
+20:                 BARCLAYS BANK DELAWARE       6887         8.0                  Card issuer
+21:                          PNC BANK N.A.       6321        14.2                   Large bank
+22: UNITED SERVICES AUTOMOBILE ASSOCIATION       5326        10.2 Regional bank / credit union
+23:                SOFI TECHNOLOGIES, INC.       5223         7.7                      Fintech
+                                   Company complaints relief_rate                   actor_type
+                                    <char>      <int>       <num>                       <char>
+
+===== 11_relief_by_product =====
+                       Product complaints relief_rate
+                        <char>      <int>       <num>
+1:                 Credit card     256704        13.8
+2: Checking or savings account     251073        12.9
+
+===== 12_relief_by_issue =====
+                                                              Issue complaints relief_rate
+                                                             <char>      <int>       <num>
+ 1:                                                Fees or interest      23059        32.4
+ 2:                 Problem with a purchase shown on your statement      62136        27.8
+ 3:                                    Problem when making payments      13511        19.4
+ 4:    Problem with a lender or other company charging your account      31294        16.1
+ 5:         Advertising and marketing, including promotional offers       9734        15.2
+ 6:                              Other features, terms, or problems      25934        14.5
+ 7:                          Problem caused by your funds being low      22291        14.2
+ 8:                                             Managing an account     141199        13.0
+ 9:                                              Closing an account      32708        12.0
+10:                                              Opening an account      21876         8.8
+11:                                            Closing your account      16301         7.9
+12:                                         Trouble using your card       8710         4.7
+13:                                           Getting a credit card      31633         1.8
+14: Problem with a company's investigation into an existing problem      27065         1.0
+15:                            Incorrect information on your report      33272         0.9
+
+===== 13_by_state_2025 =====
+                    NAME  State complaints  pop2025 rate_per_100k
+                  <char> <char>      <int>    <int>         <num>
+ 1: District of Columbia     DC        804   693645         115.9
+ 2:             Delaware     DE        835  1059952          78.8
+ 3:              Georgia     GA       8759 11302748          77.5
+ 4:               Nevada     NV       2388  3282188          72.8
+ 5:              Florida     FL      16898 23462518          72.0
+ 6:             Virginia     VA       6224  8880107          70.1
+ 7:             Maryland     MD       4202  6265347          67.1
+ 8:                Texas     TX      20542 31709821          64.8
+ 9:             New York     NY      12883 20002427          64.4
+10:           New Jersey     NJ       5858  9548215          61.4
+11:        West Virginia     WV       1046  1766147          59.2
+12:           California     CA      22658 39355309          57.6
+13:             Illinois     IL       7173 12719141          56.4
+14:         Rhode Island     RI        593  1114521          53.2
+15:       North Carolina     NC       5711 11197968          51.0
+16:          Connecticut     CT       1851  3688496          50.2
+17:            Louisiana     LA       2293  4618189          49.7
+18:       South Carolina     SC       2677  5570274          48.1
+19:         Pennsylvania     PA       5927 13059432          45.4
+20:              Arizona     AZ       3388  7623818          44.4
+21:        Massachusetts     MA       3027  7154084          42.3
+22:              Alabama     AL       2097  5193088          40.4
+23:             Michigan     MI       4037 10127884          39.9
+24:             Colorado     CO       2359  6012561          39.2
+25:          Mississippi     MS       1130  2954160          38.3
+26:           Washington     WA       2900  8001020          36.2
+27:            Tennessee     TN       2644  7315076          36.1
+28:             Missouri     MO       2220  6270541          35.4
+29:                 Ohio     OH       4166 11900510          35.0
+30:             Arkansas     AR       1040  3114791          33.4
+31:               Oregon     OR       1362  4273586          31.9
+32:        New Hampshire     NH        446  1415342          31.5
+33:               Hawaii     HI        419  1432820          29.2
+34:              Indiana     IN       2039  6973333          29.2
+35:           New Mexico     NM        589  2125498          27.7
+36:            Minnesota     MN       1587  5830405          27.2
+37:               Alaska     AK        191   737270          25.9
+38:             Oklahoma     OK       1055  4123288          25.6
+39:            Wisconsin     WI       1444  5972787          24.2
+40:             Kentucky     KY       1100  4606864          23.9
+41:                 Utah     UT        830  3538904          23.5
+42:               Kansas     KS        681  2977220          22.9
+43:             Nebraska     NE        430  2018006          21.3
+44:                Idaho     ID        430  2029733          21.2
+45:              Vermont     VT        133   644663          20.6
+46:                Maine     ME        279  1414874          19.7
+47:              Montana     MT        220  1144694          19.2
+48:              Wyoming     WY        109   588753          18.5
+49:                 Iowa     IA        586  3238387          18.1
+50:         North Dakota     ND        128   799358          16.0
+51:         South Dakota     SD        140   935094          15.0
+                    NAME  State complaints  pop2025 rate_per_100k
+                  <char> <char>      <int>    <int>         <num>
