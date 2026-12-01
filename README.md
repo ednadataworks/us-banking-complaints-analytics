@@ -1,12 +1,14 @@
-# us-banking-complaints-analytics
+# US Banking Complaints Analytics
 
 ### R · Business Analytics · Customer Experience · Financial Services
 
-Why have US banking customer complaints increased so sharply since 2023?
+This project investigates a central question:
 
-This project analyzes **507,777 consumer complaints** related to checking/savings accounts and credit cards to understand **what is driving customer dissatisfaction, which financial actors and products are most affected, and where complaints are most concentrated**.
+> **Why have US banking customer complaints increased so sharply since 2023?**
 
-## 🎯 Project Objective
+Using **507,777 consumer complaints**, the analysis explores how customer dissatisfaction evolved across banking products, issues, financial institutions, and US states.
+
+## Project Objective
 
 The analysis focuses on four questions:
 
@@ -17,7 +19,7 @@ The analysis focuses on four questions:
 
 The project combines **data cleaning, exploratory analysis, business interpretation, and data visualization in R**.
 
-## 📈 Key Findings
+## Key Findings
 
 **Complaint volumes increased significantly.**  
 Complaints grew from **71,745 in 2023 to 174,173 in 2025**, representing a 2.4× increase.
@@ -34,7 +36,7 @@ Large banks remained the largest source by volume, while credit bureaus, card is
 **Geography matters.**  
 Complaint rates varied substantially across US states, highlighting the importance of comparing both absolute volumes and population-adjusted rates.
 
-## 💼 Business Perspective
+## Business Perspective
 
 The project illustrates how customer complaint data can support decisions around:
 
@@ -47,13 +49,13 @@ The project illustrates how customer complaint data can support decisions around
 
 A key takeaway is that **complaint volume alone does not fully explain customer dissatisfaction**. Product, issue, financial actor, complaint outcome, and geographic exposure provide complementary perspectives.
 
-## 🙋‍♀️ My Contribution
+## My Contribution
 
 This was an **academic group project** completed as part of my MSc in Artificial Intelligence & Business Analytics.
 
 My contributions included **data analysis, interpretation of customer and business patterns, visualization, synthesis of findings, and translation of analytical results into business recommendations**.
 
-## 🛠️ Tools & Skills
+## Tools & Skills
 
 `R` · `data.table` · `ggplot2` · `scales`
 
